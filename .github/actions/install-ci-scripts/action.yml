@@ -9,6 +9,10 @@ inputs:
   python-version:
     description: Installed Python version
     required: true
+  install-test-deps:
+    description: Also install the test dependency group (pytest, behave, etc.)
+    default: 'true'
+    required: false
 runs:
   using: composite
   steps:
@@ -16,14 +20,14 @@ runs:
     shell: bash
     working-directory: ${{ inputs.working-directory }}
     env:
-      # Build the venv where every existing workflow already looks for it, so
-      # that the `ve1/bin/<command>` call sites need no changes. That is
-      # `ve1` inside the working-directory (release.yml passes ./pr-branch),
-      # as an absolute path because uv would otherwise resolve it from scripts/.
       UV_PROJECT_ENVIRONMENT: ${{ github.workspace }}/${{ inputs.working-directory }}/ve1
-      # Honour the version setup-python reported, rather than letting uv pick
-      # any interpreter that satisfies requires-python.
+      # pin uv to the version setup-python installed
       UV_PYTHON: ${{ inputs.python-version }}
+      INSTALL_TEST_DEPS: ${{ inputs.install-test-deps }}
     run: |
       cd scripts
-      make install
+      if [[ "${INSTALL_TEST_DEPS}" == "true" ]]; then
+        uv sync --locked --group test
+      else
+        uv sync --locked
+      fi
