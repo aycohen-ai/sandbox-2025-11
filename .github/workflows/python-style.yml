@@ -3,11 +3,7 @@ name: Python Style
 on:
   pull_request:
     paths:
-    # Only trigger on core script changes
     - 'scripts/**.py'
-    # The lint tooling itself: the targets that run black and ruff, and the
-    # files that pin them. A change to any of these can change the outcome of
-    # a style run just as much as a change to the sources.
     - 'scripts/Makefile'
     - 'scripts/pyproject.toml'
     - 'scripts/uv.lock'
@@ -24,7 +20,7 @@ jobs:
       uses: ./.github/actions/setup-python
     - name: Install style tooling
       working-directory: scripts
-      run: make install.lint
+      run: make venv.codestyle
     - name: Run formatter
       working-directory: scripts
       run: make ci.format
