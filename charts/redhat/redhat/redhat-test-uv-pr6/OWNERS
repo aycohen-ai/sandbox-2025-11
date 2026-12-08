@@ -1,0 +1,8 @@
+chart:
+  name: redhat-test-uv-pr6
+  shortDescription: Test chart for validating development#563
+publicPgpKey: null
+users: []
+vendor:
+  label: redhat
+  name: Red Hat
