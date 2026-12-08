@@ -13,8 +13,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
-    groups:
-      core-workflows:
-        applies-to: "version-updates"
-        patterns:
-          - "*"
+      groups:
+        core-workflows:
+          applies-to: "version-updates"
+          patterns:
+            - "*"
