@@ -63,10 +63,11 @@ jobs:
         id: setup-python
         uses: ./.github/actions/setup-python
 
-      - name: Install Python CI tooling
+      - name: Install CI scripts
         uses: ./.github/actions/install-ci-scripts
         with:
           python-version: ${{ steps.setup-python.outputs.python-version }}
+          install-test-deps: 'false'
 
       - name: Gather Metadata
         id: gather-metadata
@@ -103,10 +104,11 @@ jobs:
       - name: Set up Python
         id: setup-python
         uses: ./.github/actions/setup-python
-      - name: Install Python CI tooling
+      - name: Install CI scripts
         uses: ./.github/actions/install-ci-scripts
         with:
           python-version: ${{ steps.setup-python.outputs.python-version }}
+          install-test-deps: 'false'
 
       # Only used to assert content of the OWNERS file.
       - name: Checkout Pull Request

@@ -1,0 +1,10 @@
+chart:
+  name: vault
+  shortDescription: Test chart for validating development#567
+providerDelivery: false
+publicPgpKey: unknown
+users:
+- githubUsername: aycohen-ai
+vendor:
+  label: test-567-b
+  name: Test 567 Partner B
